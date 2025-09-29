@@ -1,0 +1,93 @@
+{{ calendar|safe }}
+
+<form method="post" class="todo-form">
+{% csrf_token %}
+<input type="text" name="task" placeholder="Новая задача" required>
+<input type="date" name="date" required>
+<button type="submit">+</button>
+</form>
+
+<div class="todo-list">
+{% for todo in todos %}
+<div class="todo-item {% if todo.completed %}completed{% endif %}">
+    <span class="todo-date">{{ todo.date }}</span>
+    <span class="todo-task">{{ todo.task }}</span>
+    <div class="todo-actions">
+        <a href="/complete/{{ todo.id }}/" class="complete-btn">✓</a>
+        <a href="/delete/{{ todo.id }}/" class="delete-btn">✗</a>
+    </div>
+</div>
+{% endfor %}
+</div>
+
+<style>
+.todo-form {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.todo-form input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.todo-form button {
+    padding: 8px 16px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.todo-list {
+    margin-top: 20px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin: 5px 0;
+    background: #f8f9fa;
+    border-radius: 4px;
+    gap: 15px;
+}
+
+.todo-item.completed {
+    opacity: 0.6;
+}
+
+.todo-date {
+    font-weight: bold;
+    color: #666;
+    min-width: 100px;
+}
+
+.todo-task {
+    flex: 1;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.complete-btn {
+    color: #28a745;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.delete-btn {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.complete-btn:hover, .delete-btn:hover {
+    opacity: 0.7;
+}
+</style>
